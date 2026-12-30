@@ -1,0 +1,18 @@
+
+.subckt Main VDD VSS Vout
+.model NMOS nmos level=54
+C1 VDD Vout 1p
+C2 net2 VSS 1p
+C3 net0 VSS 1p
+I1 VDD net2 DC 100u
+L1 VDD Vout 1n
+L2 net0 VSS 1n
+M1 net3 net2 net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M2 Vout VDD net3 VSS NMOS l=150n m=1 nf=1 w=1u
+M3 net2 net2 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+R1 VDD Vout 1k
+R2 net0 net1 1k
+R3 VDD Vout 1k
+R4 net0 VSS 1k
+V1 net1 VSS DC 1.8
+.ends Main

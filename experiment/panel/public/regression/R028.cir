@@ -1,0 +1,23 @@
+
+.subckt dut VDD VSS GND vIN vO
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+CL vO GND 1p
+CN vDT vN 1p
+CP vP vDT 1p
+IBIAS net3 VSS DC 1m
+M01 net3 net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M02 net0 net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M03 net4 vO net0 VDD PMOS l=150n m=1 nf=1 w=1u
+M04 net2 vIN net0 VDD PMOS l=150n m=1 nf=1 w=1u
+M05 net4 net4 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M06 net1 net4 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M07 net2 net2 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M09 net1 net1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+MDT1 vDT net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+MDT2 vDT net4 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+MN vO vN VSS VSS NMOS l=150n m=1 nf=1 w=1u
+MP vO vP VDD VDD PMOS l=150n m=1 nf=1 w=1u
+RN net2 vN 1k
+RP net1 vP 1k
+.ends dut

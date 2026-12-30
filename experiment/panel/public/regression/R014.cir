@@ -1,0 +1,8 @@
+
+.subckt dut VSS Vin Vout
+C1R Vin net1 1p
+C2 net1 net0 1p
+C5L net0 Vout 1p
+L1 net0 VSS 1n
+L2 Vin net1 1n
+.ends dut

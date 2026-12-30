@@ -1,0 +1,20 @@
+
+.global VDD
+
+.subckt Self_Biased_SCM_Current_Reference_with_Internal_Body_Bias VSS
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+MN1 BN BN VSS VSS NMOS l=20u m=1 nf=1 w=0.5u
+MN101 SU BN VSS VSS NMOS l=0.5u m=2 nf=1 w=0.5u
+MN102 VDD SU BN VSS NMOS l=1u m=4 nf=1 w=0.5u
+MN2 BP BN VSS VSS NMOS l=20u m=1 nf=1 w=0.5u
+MN3 VG BN VSS VSS NMOS l=20u m=90 nf=1 w=0.5u
+MN4 VG8 BN VSS VSS NMOS l=20u m=40 nf=1 w=0.5u
+MP1 BN BP VX VB6IN PMOS l=1u m=1030 nf=1 w=40u
+MP101 SU BN VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+MP2 BP BP VDD VDD PMOS l=1u m=1000 nf=1 w=40u
+MP3 VX VG VDD VDD PMOS l=8u m=1134 nf=1 w=1u
+MP4 VG VG VX VX PMOS l=8u m=600 nf=1 w=1u
+MP5 VB6IN VG8 VX VX PMOS l=0.5u m=4500 nf=1 w=40u
+MP6 VG8 VG8 VB6IN VB6IN PMOS l=0.5u m=20000 nf=1 w=40u
+.ends Self_Biased_SCM_Current_Reference_with_Internal_Body_Bias

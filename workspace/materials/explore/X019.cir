@@ -1,0 +1,21 @@
+
+.subckt xo_alc VDD VSS
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+C0 x2 x1 5pF
+C1 x1 VSS 20pF
+C2 x2 VSS 20pF
+Cm x2 net1 20fF
+Cpk pk VSS 10pF
+Lm net1 net0 12.7mH
+M1 x2 x1 VSS VSS NMOS l=0.5u m=1 nf=1 w=20u
+M2 x2 vbp VDD VDD PMOS l=0.5u m=1 nf=1 w=20u
+M3 VDD x2 pk VSS NMOS l=0.5u m=1 nf=1 w=4u
+M5 vctl pk VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+M6 vbp vbp VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+M7 vbp vctl VSS VSS NMOS l=1u m=1 nf=1 w=2u
+Rb x2 x1 1MegΩ
+RL VDD vctl 100kΩ
+Rm net0 x1 30Ω
+Rpk pk VSS 1MegΩ
+.ends xo_alc

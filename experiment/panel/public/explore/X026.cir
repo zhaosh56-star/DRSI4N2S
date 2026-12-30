@@ -1,0 +1,14 @@
+
+.subckt dut VDD VSS GND vIN1 vIN2 Vout
+.model PNP PNP(IS=1e-16 BF=50 VAF=50)
+.model NMOS nmos level=54
+IBIAS1 net2 VSS DC 1m
+IBIAS2 Vout VSS DC 1m
+M1A net0 vIN1 net2 net2 NMOS l=150n m=1 nf=1 w=1u
+M1B net3 vIN2 net2 net2 NMOS l=150n m=1 nf=1 w=1u
+Q2 Vout net1 VDD PNP m=1
+Q2p GND net3 net1 PNP m=1
+Q6A net0 net0 VDD PNP m=1
+Q6B net3 net0 VDD PNP m=1
+R2 VDD net1 1k
+.ends dut

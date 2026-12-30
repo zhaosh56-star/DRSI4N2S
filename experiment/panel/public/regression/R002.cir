@@ -1,0 +1,22 @@
+
+.subckt nmc_amp VDD VSS vinn vinp vout
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+Cm1 vout v1 8pF
+Cm2 vout v2 3pF
+IREF VDD vbn DC 10uA
+M1 net1 vinn net2 VDD PMOS l=1u m=1 nf=4 w=16u
+M10 vout v2 VSS VSS NMOS l=0.5u m=1 nf=1 w=10u
+M11 vout vbp VDD VDD PMOS l=1u m=1 nf=1 w=20u
+M2 v1 vinp net2 VDD PMOS l=1u m=1 nf=4 w=16u
+M3 net1 net1 VSS VSS NMOS l=1u m=1 nf=1 w=2u
+M4 v1 net1 VSS VSS NMOS l=1u m=1 nf=1 w=2u
+M5 net2 vbp VDD VDD PMOS l=1u m=1 nf=1 w=4u
+M6 net0 v1 VSS VSS NMOS l=1u m=1 nf=1 w=4u
+M7 net0 net0 VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+M8 v2 net0 VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+M9 v2 vbn VSS VSS NMOS l=1u m=1 nf=1 w=4u
+MB1 vbn vbn VSS VSS NMOS l=1u m=1 nf=1 w=2u
+MB2 vbp vbn VSS VSS NMOS l=1u m=1 nf=1 w=2u
+MB3 vbp vbp VDD VDD PMOS l=1u m=1 nf=1 w=2u
+.ends nmc_amp

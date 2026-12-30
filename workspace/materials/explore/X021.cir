@@ -1,0 +1,23 @@
+
+.subckt opamp VDD VSS OUT INN INP
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M1 VP INN net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M10 net5 net0 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M11 net2 net0 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M12 VB4 net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M13 net3 net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M14 VB5 net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M15 VB4 VB4 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M16 net3 VB4 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M17 VB5 VB5 net4 VSS NMOS l=150n m=1 nf=1 w=1u
+M18 net4 VB5 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M2 VQ INP net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M3 net1 VB2 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M4 VP VB1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M5 VQ VB1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M6 net0 VB3 VP VDD PMOS l=150n m=1 nf=1 w=1u
+M7 OUT VB3 VQ VDD PMOS l=150n m=1 nf=1 w=1u
+M8 net0 VB5 net5 VSS NMOS l=150n m=1 nf=1 w=1u
+M9 OUT VB5 net2 VSS NMOS l=150n m=1 nf=1 w=1u
+.ends opamp

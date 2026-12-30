@@ -1,0 +1,13 @@
+
+.subckt dut VDD VSS RFin Vg
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+C1 RFin net4 1p
+C4 net1 net2 1p
+L1 net4 Vg 1n
+L2 VDD net0 1n
+L3 net3 VSS 1n
+M1 net0 net4 net3 VSS NMOS l=150n m=1 nf=1 w=1u
+M2 net2 VSS net0 VDD PMOS l=150n m=1 nf=1 w=1u
+Rf net4 net1 1k
+.ends dut

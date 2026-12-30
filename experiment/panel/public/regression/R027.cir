@@ -1,0 +1,23 @@
+
+.subckt dut VDD VSS Iref Vinp Vinn Vout
+.model NMOS nmos level=54
+M1 Vbiasn1 Iref net7 VSS NMOS l=150n m=1 nf=1 w=1u
+M10 VDD net4 net6 VSS NMOS l=150n m=1 nf=1 w=1u
+M11 VDD net4 net5 VSS NMOS l=150n m=1 nf=1 w=1u
+M12 net6 Vbiasp net4 VSS NMOS l=150n m=1 nf=1 w=1u
+M13 net5 Vbiasp Vout VSS NMOS l=150n m=1 nf=1 w=1u
+M14 net4 Iref net8 VSS NMOS l=150n m=1 nf=1 w=1u
+M15 Vout Iref net9 VSS NMOS l=150n m=1 nf=1 w=1u
+M16 net8 Vbiasn1 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M17 net9 Vbiasn1 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M2 net7 Vbiasn1 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M3 Vbiasp Vbiasn1 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M4 net0 Vbiasp net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M5 VDD net1 net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M6 net6 Vinp net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M7 net5 Vinn net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M8 net2 Iref net3 VSS NMOS l=150n m=1 nf=1 w=1u
+M9 net3 Vbiasn1 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+R1 Iref Vbiasn1 1k
+R2 net1 Vbiasp 1k
+.ends dut

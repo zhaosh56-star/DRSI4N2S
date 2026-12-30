@@ -1,0 +1,22 @@
+
+.subckt lvds_driver VDD VSS dn dp outp outn vref ibias
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+CC1 net4 outp 1pF
+CC2 net4 outn 1pF
+M1 outp dn net0 VDD PMOS l=0.5u m=48 nf=1 w=5u
+M10 net4 net3 VSS VSS NMOS l=1u m=1 nf=1 w=5u
+M11 net1 ibias VDD VDD PMOS l=1u m=1 nf=1 w=5u
+M2 outn dp net0 VDD PMOS l=0.5u m=48 nf=1 w=5u
+M3 outp dn net2 VSS NMOS l=0.5u m=12 nf=1 w=5u
+M4 outn dp net2 VSS NMOS l=0.5u m=12 nf=1 w=5u
+M5 net0 ibias VDD VDD PMOS l=1u m=70 nf=1 w=5u
+M6 net2 net4 VSS VSS NMOS l=1u m=40 nf=1 w=5u
+M7 net3 vcm net1 VDD PMOS l=1u m=2 nf=1 w=5u
+M8 net4 vref net1 VDD PMOS l=1u m=2 nf=1 w=5u
+M9 net3 net3 VSS VSS NMOS l=1u m=1 nf=1 w=5u
+MB ibias ibias VDD VDD PMOS l=1u m=2 nf=1 w=5u
+R1 vcm outp 10kΩ
+R2 outn vcm 10kΩ
+RT outn outp 100Ω
+.ends lvds_driver

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.cmd -text
+experiment/G0.csv -text
+experiment/curation/notes.json -text

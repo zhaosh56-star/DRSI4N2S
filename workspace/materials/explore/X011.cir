@@ -1,0 +1,11 @@
+
+.subckt dut VDD VSS vout
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+CL vout VSS 1p
+I1 net1 VSS DC 100uA
+M1 vout net0 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M2 vout net1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M3 net1 net1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+Vin net0 VSS DC 1
+.ends dut

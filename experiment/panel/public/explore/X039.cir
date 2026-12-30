@@ -1,0 +1,20 @@
+
+.subckt ctle_stage vdd VSS outp outn vin vip bias120u_1_ bias120u_0_
+.model NMOS nmos level=54
+C0 net3 net6 330f
+MN0 outp vin net6 VSS NMOS l=45n m=20 nf=8 w=4u
+MN1 outn vip net3 VSS NMOS l=45n m=20 nf=8 w=4u
+MN10 net3 vcas net5 VSS NMOS l=50n m=10 nf=5 w=2.5u
+MN11 bias120u_0_ vcas net2 VSS NMOS l=50n m=1 nf=5 w=2.5u
+MN12 net2 bias120u_0_ VSS VSS NMOS l=500n m=1 nf=4 w=2.8u
+MN13 vcas vcas net0 VSS NMOS l=500n m=1 nf=4 w=2.8u
+MN14 net0 vcas net1 VSS NMOS l=500n m=1 nf=4 w=2.8u
+MN15 net1 vcas VSS VSS NMOS l=500n m=1 nf=4 w=2.8u
+MN2 net6 vcas net4 VSS NMOS l=50n m=10 nf=5 w=2.5u
+MN3 net4 bias120u_0_ VSS VSS NMOS l=500n m=10 nf=4 w=2.8u
+MN9 net5 bias120u_0_ VSS VSS NMOS l=500n m=10 nf=4 w=2.8u
+R0 vdd outp 400
+R1 vdd outn 400
+R2 bias120u_1_ vcas 5m
+R3 net3 net6 500
+.ends ctle_stage

@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "name": "P90 · 独立研究", "path": "workspace" }
+  ],
+  "settings": {
+    "git.openRepositoryInParentFolders": "never",
+    "search.exclude": { "**/outputs/**": true },
+    "files.encoding": "utf8"
+  }
+}

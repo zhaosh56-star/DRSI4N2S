@@ -1,0 +1,16 @@
+{
+  "commit": "feaf99d7b4f580f0f7a0965cdc07693c504d6735",
+  "tool": "ba1d8527cbff4aa4b38b410cb18f2a960977c9dbeaa232b019a44e11c4ddd680",
+  "profile": "paper90-v3",
+  "protocol": "dual-3.2",
+  "foundation": "5700dac54c6020b02a40ff037d5829395c9d82c2622360e8cf8863b7a41994ae",
+  "register": "78a0852fd50c3f954208daa5257a4281810894794e9d01455659a76e9abc584e",
+  "lock": "1e8e3ae7830054a6c91d8d8e3b0c9d71c3b21361e3c865b2714483b5a2eb00cc",
+  "independent": "57ed83b3e9bc1d4e80d0ba38adcbfe14a83a5d5131ac6a32b760f779581a0fcb",
+  "prompt": "0ad473a3b6cfc2dce40b17ea3445a3fac8defc5e50e2920b8cdb40c60e6db1fe",
+  "algorithm": "de55b529ff683ab8e1049a6dbae3d01bdce96adbc261bec238e867029c460834",
+  "judge": "ebb86ba206687a9e2e910acf85892da53e331f1dd12c3320fd9e582d5a7b5c83",
+  "contract": "fb795d80ce14701a0be2693183c4f7882162b5a7f9cc48d0f0dc5569de7d9d56",
+  "rule_version": "p90-rules-v4",
+  "judge_protocol": "p90-shared-v2"
+}

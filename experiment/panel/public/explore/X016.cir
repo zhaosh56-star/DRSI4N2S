@@ -1,0 +1,9 @@
+
+.subckt dut VCC VEE VSS Vout
+.model PNP PNP(IS=1e-16 BF=50 VAF=50)
+Q1 VEE VSS net1 PNP m=1
+Q2 Vout net0 net1 PNP m=1
+RC Vout VEE 1k
+RE VCC net1 1k
+V2 net0 VSS DC 1 SIN(0 1 1k 0 0 0)
+.ends dut

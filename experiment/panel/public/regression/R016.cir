@@ -1,0 +1,14 @@
+
+.subckt AEA VDD VSS VREF VBN OUT
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M10 net0 VREF net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M11 net1 OUT net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M12 net2 VBN VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M4 OUT net0 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M5 net0 net0 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M6 net1 net1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M7 OUT net1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M8 OUT OUT VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M9 OUT OUT VSS VSS NMOS l=150n m=1 nf=1 w=1u
+.ends AEA

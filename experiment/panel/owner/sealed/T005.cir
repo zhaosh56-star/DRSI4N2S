@@ -1,0 +1,12 @@
+
+.subckt dut VDD VSS Vin1 Vin2 Vout1 Vout2
+.model NMOS nmos level=54
+I1 VDD Vout1 DC 1m
+I2 VDD Vout2 DC 1m
+ISS1 P VSS DC 1m
+ISS2 Q VSS DC 1m
+M1 Vout1 Vin1 P VSS NMOS l=150n m=1 nf=1 w=1u
+M2 Vout2 Vin2 P VSS NMOS l=150n m=1 nf=1 w=1u
+M3 Vout1 Vout1 Q VSS NMOS l=150n m=1 nf=1 w=1u
+M4 Vout2 Vout2 Q VSS NMOS l=150n m=1 nf=1 w=1u
+.ends dut

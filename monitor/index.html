@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>P90 · 双循环实验观察</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="11" fill="#bff1d6"/><g fill="none" stroke="#0a4945" stroke-width="2.3"><path d="M9 14H23L31 29H35M9 29H15L23 14H34"/><circle cx="10" cy="14" r="2.5" fill="#bff1d6"/><circle cx="34" cy="29" r="2.5" fill="#bff1d6"/></g></svg><div><b>P90 <i></i> 双循环实验</b><small id="name">本地研究看板</small></div></div>
+<nav aria-label="观察维度"><button data-tab="home">实验总览</button><button data-tab="trend">算法趋势</button><button data-tab="metrics">裁判与新指标</button><button data-tab="rounds">逐轮复盘</button></nav>
+<div class="online"><span id="signal" role="status">读取中</span><button id="reload" title="重新读取已提交进度">刷新</button></div>
+</div></header>
+<div id="alert" class="wrap" role="alert" hidden></div>
+<main id="app" class="wrap"><p class="muted">正在读取本地实验记录…</p></main>
+<footer class="wrap" id="footer"></footer>
+<dialog id="zoom"><div class="bar"><b id="caption"></b><button data-act="minus">−</button><button data-act="plus">+</button><button data-act="reset">适应</button><button data-act="close">关闭</button></div><div id="canvas"><img alt="原理图放大查看"></div></dialog>
+<script id="snapshot" type="application/json">/*SNAPSHOT*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

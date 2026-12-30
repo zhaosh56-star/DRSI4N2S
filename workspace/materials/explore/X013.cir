@@ -1,0 +1,10 @@
+
+.subckt dut VSS Vin Vout CK CK_bar
+.model NMOS nmos level=54
+C1 CK Vout 1p
+C2 CK_bar Vout 1p
+C3 CK_bar Vout 1p
+CH Vout VSS 1p
+M1 Vin CK Vout VSS NMOS l=150n m=1 nf=1 w=1u
+M2 Vout CK_bar Vout VSS NMOS l=150n m=1 nf=1 w=1u
+.ends dut

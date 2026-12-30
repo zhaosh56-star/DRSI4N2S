@@ -1,0 +1,12 @@
+
+.subckt current_reuse_lna VDD VSS vin vout ibias
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+CC net1 net0 10pF
+CIN vin net0 10pF
+MB ibias ibias VDD VDD PMOS l=0.15u m=1 nf=2 w=10u
+MN vout net0 VSS VSS NMOS l=0.15u m=1 nf=20 w=100u
+MP vout net1 VDD VDD PMOS l=0.15u m=1 nf=40 w=200u
+RB ibias net1 10kΩ
+RF net0 vout 500Ω
+.ends current_reuse_lna

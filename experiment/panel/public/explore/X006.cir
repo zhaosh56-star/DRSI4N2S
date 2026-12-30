@@ -1,0 +1,25 @@
+
+.subckt dut VDD VSS IREF VINP VINN VOUT
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+MXB1 Vbp IREF VSS VSS NMOS l=1.4u m=1 nf=1 w=3u
+MXCN1 net0 Vbn net4 VSS NMOS l=0.5u m=1 nf=6 w=24u
+MXCN2 VOUT Vbn net2 VSS NMOS l=0.5u m=1 nf=6 w=24u
+MXCP1 net0 Vbp net1 VDD PMOS l=0.5u m=1 nf=12 w=48u
+MXCP2 VOUT Vbp net3 VDD PMOS l=0.5u m=1 nf=12 w=48u
+MXI1A net1 VINP net5 VSS NMOS l=0.5u m=1 nf=8 w=32u
+MXI1B Vd1 VINP net5 VSS NMOS l=0.5u m=1 nf=8 w=32u
+MXI2A net3 VINN net5 VSS NMOS l=0.5u m=1 nf=8 w=32u
+MXI2B Vd2 VINN net5 VSS NMOS l=0.5u m=1 nf=8 w=32u
+MXMN1 net4 net0 VSS VSS NMOS l=1u m=1 nf=8 w=32u
+MXMN2 net2 net0 VSS VSS NMOS l=1u m=1 nf=8 w=32u
+MXNCB Vbn Vbn VSS VSS NMOS l=1.5u m=1 nf=1 w=0.5u
+MXP1 Vd1 Vd1 VDD VDD PMOS l=0.5u m=1 nf=6 w=24u
+MXP1M net3 Vd1 VDD VDD PMOS l=0.5u m=1 nf=24 w=96u
+MXP2 Vd2 Vd2 VDD VDD PMOS l=0.5u m=1 nf=6 w=24u
+MXP2M net1 Vd2 VDD VDD PMOS l=0.5u m=1 nf=24 w=96u
+MXPB2 Vbn Vbp VDD VDD PMOS l=1.5u m=1 nf=1 w=1.5u
+MXPCB Vbp Vbp VDD VDD PMOS l=1.5u m=1 nf=1 w=1.5u
+MXREF IREF IREF VSS VSS NMOS l=1u m=1 nf=5 w=20u
+MXTAIL net5 IREF VSS VSS NMOS l=1u m=1 nf=9 w=36u
+.ends dut

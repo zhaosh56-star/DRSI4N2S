@@ -1,0 +1,22 @@
+
+.subckt cascode_bias VDD VSS ioutn ioutp ibias
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+Cn ibias VSS 1pF
+Cp VDD vbp 1pF
+MN1 net3 ibias VSS VSS NMOS l=1u m=1 nf=1 w=2u
+MN2 ibias vcn net3 VSS NMOS l=1u m=1 nf=1 w=2u
+MN3 net2 ibias VSS VSS NMOS l=1u m=1 nf=1 w=2u
+MN4 ioutn vcn net2 VSS NMOS l=1u m=1 nf=1 w=2u
+MN5 vcn vcn VSS VSS NMOS l=6u m=1 nf=1 w=2u
+MN6 net4 ibias VSS VSS NMOS l=1u m=1 nf=1 w=2u
+MN7 vbp vcn net4 VSS NMOS l=1u m=1 nf=1 w=2u
+MN8 vcp ibias VSS VSS NMOS l=1u m=1 nf=1 w=2u
+MP1 net0 vbp VDD VDD PMOS l=1u m=1 nf=4 w=16u
+MP2 vbp vcp net0 VDD PMOS l=1u m=1 nf=4 w=16u
+MP3 net1 vbp VDD VDD PMOS l=1u m=1 nf=4 w=16u
+MP4 ioutp vcp net1 VDD PMOS l=1u m=1 nf=4 w=16u
+MP5 vcp vcp VDD VDD PMOS l=6u m=1 nf=4 w=16u
+MP6 vcn vbp VDD VDD PMOS l=1u m=1 nf=4 w=16u
+MS VDD ibias vcn VSS NMOS l=1u m=1 nf=1 w=0.42u
+.ends cascode_bias

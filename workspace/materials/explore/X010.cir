@@ -1,0 +1,25 @@
+
+.subckt dut VDD VSS BLEQ ISO3 OC SAP2 ISO1 WL0 SAN2 ISO2 SAP1 WL1 SAN1
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+C1 net5 VSS 1p
+C2 net1 net0 1p
+C3 net6 VSS 1p
+M1 net3 BLEQ BL VSS NMOS l=150n m=1 nf=1 w=1u
+M10 BLB ISO2 net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M11 net4 net2 SAP1 VDD PMOS l=150n m=1 nf=1 w=1u
+M12 net4 net2 SAN1 VSS NMOS l=150n m=1 nf=1 w=1u
+M13 net4 OC net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M14 net1 ISO2 net4 VSS NMOS l=150n m=1 nf=1 w=1u
+M15 BLB ISO1 net4 VSS NMOS l=150n m=1 nf=1 w=1u
+M16 net6 WL1 BLB VSS NMOS l=150n m=1 nf=1 w=1u
+M17 net2 ISO3 net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M2 BLB BLEQ net3 VSS NMOS l=150n m=1 nf=1 w=1u
+M3 BL BLEQ BLB VSS NMOS l=150n m=1 nf=1 w=1u
+M4 net2 BLB SAP2 VDD PMOS l=150n m=1 nf=1 w=1u
+M5 net2 BLB SAN2 VSS NMOS l=150n m=1 nf=1 w=1u
+M6 net2 OC BLB VSS NMOS l=150n m=1 nf=1 w=1u
+M7 net0 ISO3 net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M8 BL ISO1 net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M9 net5 WL0 BL VSS NMOS l=150n m=1 nf=1 w=1u
+.ends dut

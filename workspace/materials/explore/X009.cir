@@ -1,0 +1,18 @@
+
+.subckt dut VDD VSS IREF VAP VAN VBP VBN VOUT
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+CC net0 VOUT 3p
+M1 net2 net2 VDD VDD PMOS l=0.35u m=1 nf=64 w=256u
+M2 net3 net2 VDD VDD PMOS l=0.35u m=1 nf=64 w=256u
+RZ net3 net0 4k
+MXA1 net3 VAP net4 VSS NMOS l=0.5u m=1 nf=12 w=48u
+MXA2 net2 VAN net4 VSS NMOS l=0.5u m=1 nf=12 w=48u
+MXB1 net2 VBP net1 VSS NMOS l=0.5u m=1 nf=12 w=48u
+MXB2 net3 VBN net1 VSS NMOS l=0.5u m=1 nf=12 w=48u
+MXP2 VOUT net3 VDD VDD PMOS l=0.35u m=1 nf=96 w=384u
+MXREF IREF IREF VSS VSS NMOS l=1u m=1 nf=5 w=20u
+MXS2 VOUT IREF VSS VSS NMOS l=1u m=1 nf=10 w=40u
+MXT1 net4 IREF VSS VSS NMOS l=1u m=1 nf=4 w=16u
+MXT2 net1 IREF VSS VSS NMOS l=1u m=1 nf=4 w=16u
+.ends dut

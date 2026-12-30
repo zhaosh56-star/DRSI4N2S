@@ -1,0 +1,17 @@
+
+.subckt dut VDD VSS V3 V1 V2 V4
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M1 net1 V1 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M10 net0 net3 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M2 net3 V2 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M3 net1 V3 net2 VDD PMOS l=150n m=1 nf=1 w=1u
+M4 VO1 V3 net2 VDD PMOS l=150n m=1 nf=1 w=1u
+M5 VO2 V4 net2 VDD PMOS l=150n m=1 nf=1 w=1u
+M6 VO1 V4 net0 VDD PMOS l=150n m=1 nf=1 w=1u
+M7 VO2 V3 net0 VDD PMOS l=150n m=1 nf=1 w=1u
+M8 net3 V3 net0 VDD PMOS l=150n m=1 nf=1 w=1u
+M9 net2 net1 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+R1 VO1 VSS 1k
+R2 VO2 VSS 1k
+.ends dut

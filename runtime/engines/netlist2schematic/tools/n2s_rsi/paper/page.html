@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>模拟原理图冷启动研究 · P90 v3 · 三组平衡对照</title>
+<style>
+:root{--ink:#142c42;--soft:#536a79;--teal:#006655;--light:#e1f2eb;--rule:#cfdae1;--paper:#f6f8fa;--gold:#8e4918}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-top:5px solid var(--teal);background:#fff;border-bottom:1px solid var(--rule)}
+.wrap{width:min(1410px,95%);margin:auto}header .wrap{padding:24px 0 21px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+small,.soft{color:var(--soft);font-size:13px}.over{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--teal)}
+h1{font:650 clamp(23px,2.2vw,33px)/1.4 system-ui,"Microsoft YaHei",sans-serif;margin:6px 0}h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:16px}
+button,select,input,a.link{background:white;border:1px solid #bdcdd5;border-radius:6px;padding:8px 13px;color:inherit;cursor:pointer;font:inherit;line-height:1.4;text-decoration:none}
+button:hover,a.link:hover{border-color:var(--teal);color:var(--teal);background:#f5fbf9}
+button.on{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cb932f}
+input{cursor:text;width:140px}.pin{background:var(--light);color:var(--teal);font-weight:650;padding:5px 9px;border-radius:4px;font-size:13px}
+.numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.numbers div{border-left:2px solid #cedcde;padding-left:14px}
+.numbers div:first-child{border-color:var(--teal)}.numbers b{font:600 clamp(20px,1.8vw,29px)/1.25 system-ui;display:block}
+nav{position:sticky;top:0;z-index:3;background:var(--paper);padding:14px 0 10px}nav .row{gap:7px}
+#guide{padding:0 0 12px}article,.note{background:white;border:1px solid var(--rule);border-radius:9px;margin-bottom:18px;overflow:hidden}
+article>.row,article footer{padding:13px 20px}article>.row{border-bottom:1px solid var(--rule)}
+.stats{gap:14px;font-size:14px}.stats b{margin-left:5px}.pill{font:650 17px ui-monospace,monospace;color:var(--teal)}
+.pair,.two{display:grid;grid-template-columns:1fr 1fr}.two{gap:18px}.two article .pair{grid-template-columns:1fr}
+figure{margin:0;padding:12px 14px 8px;min-width:0}figure+figure{border-left:1px solid var(--rule)}figcaption{padding:0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+figcaption a{font-weight:400;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.zoom{width:100%;overflow:hidden;border:1px solid transparent;display:block;padding:9px}
+.zoom img{display:block;width:100%;height:clamp(300px,36vh,510px);object-fit:contain;cursor:zoom-in}
+article footer{border-top:1px solid var(--rule);background:#fbfcfd}footer p{margin:3px 0}footer b{font-weight:650;color:var(--teal);margin-right:10px}
+footer .view b{color:var(--gold)}details{margin:7px 0}summary{cursor:pointer;font-size:14px;color:var(--soft)}
+pre,code{font-family:Consolas,monospace}pre{white-space:pre-wrap;word-break:break-word;background:var(--paper);font-size:14px;padding:12px}
+dialog{max-width:97vw;width:97vw;height:95vh;padding:0;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(13,30,44,.78)}dialog>.row{padding:10px 15px;border-bottom:1px solid var(--rule)}
+#scene{overflow:auto;height:calc(100% - 64px)}#scene img{display:block;width:100%;height:100%;object-fit:contain;margin:auto}
+#scene.big img{height:185%;width:185%}
+.note{padding:22px 26px;max-width:1020px}.note h2,.note h3{margin-bottom:8px}.note p{margin-bottom:13px}.note p:last-child{margin-bottom:0}
+.note code{overflow-wrap:anywhere}.note h3{color:var(--teal);margin-top:20px}
+table{border-collapse:collapse;width:100%;margin:14px 0 24px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule)}
+#status{padding:8px 0 26px}.note .eq{padding:14px 16px;background:#eef6f4;color:var(--teal);display:block;width:fit-content}
+[hidden]{display:none!important}
+@media(max-width:945px){.numbers{grid-template-columns:repeat(3,1fr)}.pair,.two{grid-template-columns:1fr}figure+figure{border-left:0;border-top:1px solid var(--rule)}nav{position:static}article>.row,article footer{padding:12px}.zoom img{height:330px}}
+@media(max-width:570px){.numbers{grid-template-columns:repeat(2,1fr)}button,input,select,a.link{font-size:14px;padding:7px 9px}.stats{gap:7px}dialog{height:98vh}#scene{height:calc(100% - 110px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="row spread"><div class="over">NETLIST2SCHEMATIC &nbsp; / &nbsp; COLD START &nbsp; · &nbsp; P90 v3</div><span class="pin">研究者视图 · 第 0 轮</span></div>
+<h1>从网表顺序开始，电路结构有多难读？</h1>
+<p class="soft">90 张电路，每张不超过 20 个器件。以下统计只覆盖 30 张回归图。尚未开始正式迭代与盲评。</p>
+<div class="numbers" id="numbers"></div>
+</div></header>
+<main class="wrap">
+<nav class="row spread"><div class="row" id="tabs"><button data-page="R">回归对照 · 30</button>
+<button data-page="X">探索图库 · 40</button><button data-page="M">三组分布与封存</button></div>
+<div class="row" id="filters"><select id="cat" aria-label="观察类别"><option value="">全部观察点</option></select>
+<input id="keyword" type="search" placeholder="按编号搜索" aria-label="搜索编号">
+<button id="reset">重置</button></div></nav>
+<div id="guide" class="soft"></div>
+<section id="gallery"></section>
+<section id="method" class="note" hidden>
+<h2>三组电路各自承担什么任务？</h2>
+<p>只向研究程序提供探索组的人工图和两组网表。这个页面含回归参考图和策展人手记，不能提供给参与实验的生成器、裁判或盲评者。</p>
+<table><thead><tr><th>样本</th><th>张数</th><th>每图器件数</th><th>使用方式</th></tr></thead>
+<tbody><tr><td>X · 探索</td><td>40</td><td id="size-X"></td><td>寻找问题、试验方法，按争议检索少量参考图。</td></tr>
+<tr><td>R · 固定回归</td><td>30</td><td id="size-R"></td><td>每一正式轮都跑相同的网表。反复使用，不能当成未见测试。</td></tr>
+<tr><td>T · 封存</td><td>20</td><td id="size-T"></td><td>仅在研究终局一次性检验。本页没有这组网表、图像或逐例信息。</td></tr></tbody></table>
+<p>器件数按选中子电路里的真实实例统计，电流源和电压源计入，端口与供电标记不计入。90 张的原图与网表均已核对。</p>
+<h3>同一批 90 张，重新分组</h3>
+<p>每列显示调整前 → 调整后。每个观察点仍有 4 份探索、3 份回归、2 份封存。各组尽量兼顾器件数、无源件和信号连接负担。先锁定样本，再运行 G0，分组不使用出图结果。</p>
+<div style="overflow-x:auto"><table style="min-width:545px"><thead><tr><th>统计项</th><th>X · 40 张</th><th>R · 30 张</th><th>T · 20 张</th></tr></thead>
+<tbody id="balance"></tbody></table></div>
+<p>探索集与回归集各交换 14 张，与封存集各交换 3 张。旧回归图没有进入封存集。新封存集含 3 张曾在原探索目录中出现的图，只能作为本版的内部留出集。实验参与者应从新会话和新学习目录开始。</p>
+<h3>回归图可以找到哪些参考？</h3>
+<p id="coverage"></p>
+<p>按每张回归图单独作为问题、尚无学习记录模拟首次检索。统计前四张参考合起来覆盖多少种器件间信号连接，再逐图平均。忽略器件内部短接和电源。连接相似不保证电路功能相同。</p>
+<details><summary>展开 30 张图的首次检索结果</summary><div style="overflow-x:auto"><table><thead><tr><th>回归图</th><th>探索图编号</th><th>覆盖类型</th></tr></thead><tbody id="nearby"></tbody></table></div></details>
+<p>正式复查时一至两个问题样例合计检索 4 张针对性参考，另取 4 张自主探索。均来自 X，优先未研究的图，之后优先较久未看的图。同一次复查不重复。</p>
+<p>90 份电路属于不同的拓扑指纹家族，网表与原图通过带端口属性的同构检查。不同电路仍可以共享常见结构片段。数据为有目的的抽样，不能据此估计整个图库的平均表现。</p>
+<div id="classes"></div>
+<h3>G0 只做一件事</h3>
+<p>按网表中的器件顺序填网格，每行列数为器件数平方根向上取整，间距固定为 192，取符号的第一个合法朝向。只产生一份布局，不按功能分组，不执行退火或多候选选图。解析、原生正交 A*、安全检查和绘图由固定底座提供。布线在同一布局上按固定次序尝试，取第一份合法结果。</p>
+<h3>E0 初始代价，越低越好</h3>
+<p class="eq">E0 = （信号线长 ÷ 150 ＋ 交叉数 ＋ 折角数）÷ max(1, 信号连接数)</p>
+<p>信号连接数按各非供电网的端子数减一后相加。150 是固定长度单位。该值只用于比较同一电路的两种结果，不代表审美准确率。人工图允许省略部分连接，未将其线长直接代入 E0。</p>
+<h3>准备阶段的真实记录</h3><p id="runs"></p>
+<p>总耗时为单图生成与原生验收用时之和，含绘图，不含报告、二次重绘或盲评。每图按 60 秒预算执行。备用独立裁判验证池与三组互斥，不参与本页统计。</p>
+<p>本轮保留了原有布线与验收知识，也使用具备先验知识的代码助手。论文可以研究低起点的布局及评分规则如何演变，不能据此声称从未见过电路知识。</p>
+<p><a href="G0.csv" class="link" download>导出基线表格</a></p>
+<details><summary>查看冻结摘要</summary><pre id="checksum"></pre></details>
+</section>
+<p id="status" class="soft">仅供研究者复核 · 所有图像均已嵌入 · 未加载封存图</p>
+</main>
+<dialog id="modal"><div class="row spread"><b id="caption"></b><div class="row">
+<button id="swap">切换图</button><button id="scale">放大</button><button id="close">关闭</button>
+</div></div><div id="scene"><img id="full" alt="原理图大图"></div></dialog>
+<script type="application/json" id="dataset">__P90__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("dataset").textContent),S=data.stats;
+const fmt=n=>n.toLocaleString("zh-CN"),val=x=>Number(x).toFixed(2);
+const create=(tag,text="",cl="")=>{const node=document.createElement(tag);node.className=cl;node.textContent=text;return node};
+let active="R",current,side;
+for(const [name,v] of [["回归验收通过","30 / 30"],["两次输出一致","30 / 30"],["信号线长总计",fmt(S.length)],["交叉总数",fmt(S.crossings)],["折角总数",fmt(S.bends)],["单图中位时间",val(S.median)+" s"]]){
+ const d=create("div");d.append(create("small",name),create("b",v));$("numbers").append(d)
+}
+data.names.forEach((n,i)=>$("cat").add(new Option(n,String(i))));
+$("classes").textContent="主观察点包括"+data.names.join("、")+"。";
+function dataRow(id,cells){
+ const row=create("tr");for(const text of cells)row.append(create("td",text));$(id).append(row);
+}
+for(const [key,label,avg] of [["devices","平均器件数",true],["small","5–10 个器件"],["middle","11–15 个器件"],["large","16–20 个器件"],["passive","含无源器件"],["multi","无源器件 ≥ 3"],["passives","平均无源件数",true],["source","含电流源或电压源"],["bjt","含 BJT"],["links","平均信号连接数",true]]){
+ dataRow("balance",[label,...["X","R","T"].map((g,i)=>["before","after"].map(step=>{
+ const n=data.groups[step][g][key];return avg?val(n/[40,30,20][i]):n+" 张";
+ }).join(" → "))]);
+}
+const hits=Object.entries(data.retrieval), ratios=hits.filter(([,v])=>v.total>0);
+const average=ratios.length?(ratios.reduce((s,[,v])=>s+v.covered/v.total,0)*100/ratios.length).toFixed(1)+"%":"暂无";
+$("coverage").textContent=hits.filter(([,v])=>v.names.length===4).length+" / "+hits.length+" 张可找到四张有共同连接的参考图。连接类型平均覆盖率为 "+average+"。";
+for(const [k,v] of hits)dataRow("nearby",[k,v.names.join(" · "),v.covered+" / "+v.total]);
+for(const [group,sizes] of Object.entries(data.ranges)) $("size-"+group).textContent=sizes.join("–");
+$("runs").textContent="G0 在新版回归集上独立运行两次，均通过 30/30，分别用时 "+val(S.seconds)+" 秒、"+val(S.repeat)+" 秒。两次出图、位置和线路一致。两版样本不同，不能把替换前后的数字差异计为算法提升。";
+$("checksum").textContent="登记表  "+data.register+"\n文件表  "+data.lock+"\nG0 记录  "+data.hash;
+function url(card,kind){return "data:image/svg+xml;base64,"+card[kind]}
+function view(card,kind){
+ current=card;side=kind;$("caption").textContent=card.id+"  ·  "+(kind==="gt"?"人工参考图":"G0 基础生成");
+ $("swap").hidden=!card.generated;$("full").src=url(card,kind);$("scene").classList.remove("big");$("scale").textContent="放大";
+ if(!$("modal").open)$("modal").showModal()
+}
+$("swap").onclick=()=>view(current,side==="gt"?"generated":"gt");
+$("scale").onclick=()=>{$("scale").textContent=$("scene").classList.toggle("big")?"适应窗口":"放大"};
+$("close").onclick=()=>$("modal").close();
+const photo=(c,k,title)=>{
+ let f=create("figure"),cap=create("figcaption",title),a=create("a","保存 SVG");
+ a.href=url(c,k);a.download=c.id+"-"+k+".svg";cap.append(a);
+ let btn=create("button","","zoom"),img=create("img");
+ img.src=a.href;img.alt=c.id+" "+title+"，点击放大";btn.onclick=()=>view(c,k);btn.append(img);f.append(cap,btn);return f
+};
+function render(c){
+ const art=create("article");art.id=c.id;
+ const head=create("div","","row spread"),t=create("div","","row");
+ t.append(create("span",c.id,"pill"),create("h2",data.names[c.primary]),create("small",c.devices+" 个器件 · "+c.passives+" 个无源"+(c.has_bjt?" · BJT":"")));
+ head.append(t);
+ if(c.metrics){
+  const m=c.metrics,z=create("div","","row stats");
+  for(const [label,v] of [["线长",fmt(m.length)],["交叉",m.crossings],["折角",m.bends],["E0",val(m.cost)],["用时",val(m.seconds)+"s"]]){
+    const q=create("span",label);q.append(create("b",v));z.append(q)
+  }head.append(z)
+ }
+ art.append(head);
+ const pair=create("div","","pair");pair.append(photo(c,"gt","人工参考图 · GT"));
+ if(c.generated)pair.append(photo(c,"generated","按序排布 · G0"));
+ const footer=create("footer");
+ for(const [title,line] of [["选图依据",c.ink], [c.metrics?"读图观察":"观察提示", c.note||data.hints[c.primary]]]){
+   let p=create("p","",title==="读图观察"?"view":"");p.append(create("b",title),document.createTextNode(line));footer.append(p)
+ }
+ const dt=create("details");dt.append(create("summary","展开网表与来源"),create("pre",c.netlist),create("small","Analog-Canvas · "+c.key+"  /  "+c.family));footer.append(dt);
+ art.append(pair,footer);return art
+}
+function show(){
+ const m=active==="M",cat=$("cat").value,keyword=$("keyword").value.toUpperCase().trim();
+ for(const b of $("tabs").children){b.classList.toggle("on",b.dataset.page===active);b.setAttribute("aria-pressed",String(b.dataset.page===active))}
+ $("filters").hidden=m;$("method").hidden=!m;$("gallery").hidden=m;$("guide").hidden=m;
+ $("tabs").parentElement.style.position=m?"static":"";
+ const ids=data.cards.filter(c=>c.id.startsWith(active)&&(!cat||String(c.primary)===cat)&&(!keyword||c.id.includes(keyword)));
+ $("guide").textContent=ids.length+" 张　"+(cat?data.hints[Number(cat)]:(active==="R"?"左侧为人工图，右侧为基础生成图。上方数字只统计 G0，点击任一张图可放大或切换。":"每个观察点 4 张。原图展示和文字提示只供研究者查阅。"));
+ $("gallery").className=active==="X"?"two":"";
+ $("gallery").replaceChildren(...ids.map(render));if(!m&&!ids.length)$("gallery").append(create("p","没有对应的编号或观察点，请重置筛选。","note"))
+}
+function reset(){ $("keyword").value="";$("cat").value="";show();scrollTo(0,0) }
+for(const b of $("tabs").children)b.onclick=()=>{active=b.dataset.page;reset()};
+$("reset").onclick=reset;$("keyword").oninput=show;$("cat").onchange=()=>{show();scrollTo(0,0)};show();
+if(/^[XR]\d{3}$/.test(location.hash.slice(1))){active=location.hash[1];$("keyword").value=location.hash.slice(1);show()}
+if(location.hash==="#groups"){active="M";show();scrollTo(0,0)}
+</script></body></html>

@@ -1,0 +1,25 @@
+
+.subckt dut VDD VSS Vinp Vinn EN ENB Voutp Voutn
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M1 net6 Vinp net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M10 net4 net10 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M11 net7 Vinn net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M12 net9 Vinp net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M13 net1 net7 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M14 net3 EN net7 VSS NMOS l=150n m=1 nf=1 w=1u
+M15 Voutn EN net9 VSS NMOS l=150n m=1 nf=1 w=1u
+M16 net3 ENB net11 VDD PMOS l=150n m=1 nf=1 w=1u
+M17 Voutn ENB net13 VDD PMOS l=150n m=1 nf=1 w=1u
+M18 net11 Vinn net5 VDD PMOS l=150n m=1 nf=1 w=1u
+M19 net13 Vinp net5 VDD PMOS l=150n m=1 nf=1 w=1u
+M2 net8 Vinn net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M20 net5 net11 VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M3 net0 net6 VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M4 net2 EN net6 VSS NMOS l=150n m=1 nf=1 w=1u
+M5 Voutp EN net8 VSS NMOS l=150n m=1 nf=1 w=1u
+M6 net2 ENB net10 VDD PMOS l=150n m=1 nf=1 w=1u
+M7 Voutp ENB net12 VDD PMOS l=150n m=1 nf=1 w=1u
+M8 net10 Vinp net4 VDD PMOS l=150n m=1 nf=1 w=1u
+M9 net12 Vinn net4 VDD PMOS l=150n m=1 nf=1 w=1u
+.ends dut

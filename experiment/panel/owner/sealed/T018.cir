@@ -1,0 +1,11 @@
+
+.subckt dut VCC VSS
+.model PNP PNP(IS=1e-16 BF=50 VAF=50)
+CC net0 net1 1p
+Q1 net3 net1 net2 PNP m=1
+R1 VCC net1 1k
+R2 net1 VSS 1k
+RC net3 VSS 1kΩ
+RE VCC net2 2kΩ
+vi net0 VSS DC 1
+.ends dut

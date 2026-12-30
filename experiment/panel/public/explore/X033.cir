@@ -1,0 +1,17 @@
+
+.subckt cherry_hooper_amplifier VDD VSS vinp vinn vbp vbn vbn2 outp outn
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M1 net2 vinp net3 VSS NMOS l=0.15u m=1 nf=1 w=4u
+M2 net0 vinn net3 VSS NMOS l=0.15u m=1 nf=1 w=4u
+M3 net3 vbn VSS VSS NMOS l=0.5u m=1 nf=1 w=8u
+M4 net2 vbp VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+M5 net0 vbp VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+M6 outp net2 net1 VSS NMOS l=0.15u m=1 nf=1 w=4u
+M7 outn net0 net1 VSS NMOS l=0.15u m=1 nf=1 w=4u
+M8 net1 vbn2 VSS VSS NMOS l=0.5u m=1 nf=2 w=12.8u
+RD1 VDD outp 2kΩ
+RD2 VDD outn 2kΩ
+RF1 net2 outp 8kΩ
+RF2 outn net0 8kΩ
+.ends cherry_hooper_amplifier

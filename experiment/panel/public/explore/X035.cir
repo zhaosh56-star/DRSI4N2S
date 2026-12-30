@@ -1,0 +1,12 @@
+
+.subckt dut VDD VSS VIP VIN VOP VON IREF
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+MXBIAS_N net0 IREF VDD VDD PMOS l=1.5u m=1 nf=118 w=472u
+MXBIAS_P net1 IREF VDD VDD PMOS l=1.5u m=1 nf=118 w=472u
+MXBIAS_REFERENCE IREF IREF VDD VDD PMOS l=1.5u m=1 nf=20 w=80u
+MXFEEDBACK_N VON net0 VSS VSS NMOS l=0.5u m=1 nf=3 w=13.216u
+MXFEEDBACK_P VOP net1 VSS VSS NMOS l=0.5u m=1 nf=3 w=13.216u
+MXINPUT_N net0 VIN VON VON NMOS l=0.5u m=1 nf=12 w=48u
+MXINPUT_P net1 VIP VOP VOP NMOS l=0.5u m=1 nf=12 w=48u
+.ends dut

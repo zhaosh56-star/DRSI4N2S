@@ -1,0 +1,17 @@
+
+.subckt dut VDD VSS Vinp Vinn Voutp Voutn
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+IB VBP VBN DC 20u
+M1 VX_P VBP VDD VDD PMOS l=1u m=1 nf=1 w=20u
+M10 Voutn VBN VSS VSS NMOS l=1u m=1 nf=1 w=24.8u
+M11 Voutp VBN VSS VSS NMOS l=1u m=1 nf=1 w=24.8u
+M2 VX_N VBP VDD VDD PMOS l=1u m=1 nf=1 w=20u
+M3 VX_P Vinp VTAIL VSS NMOS l=1u m=1 nf=1 w=20u
+M4 VX_N Vinn VTAIL VSS NMOS l=1u m=1 nf=1 w=20u
+M5 VTAIL VBN VSS VSS NMOS l=1u m=2 nf=1 w=10.67u
+M6 VBN VBN VSS VSS NMOS l=1u m=1 nf=1 w=10u
+M7 VBP VBP VDD VDD PMOS l=1u m=1 nf=1 w=20u
+M8 Voutn VX_N VDD VDD PMOS l=1u m=1 nf=1 w=80u
+M9 Voutp VX_P VDD VDD PMOS l=1u m=1 nf=1 w=80u
+.ends dut

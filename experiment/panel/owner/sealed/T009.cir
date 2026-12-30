@@ -1,0 +1,13 @@
+
+.subckt bjt_temp_sensor_frontend VDD VSS ibias vbe1 vbep
+.model PNP PNP(IS=1e-16 BF=50 VAF=50)
+.model PMOS pmos level=54
+MP0 net2 ibias VDD VDD PMOS l=8u m=4 nf=1 w=1u
+MP0C ibias ibias net2 VDD PMOS l=0.5u m=4 nf=2 w=8u
+MP1 net1 ibias VDD VDD PMOS l=8u m=1 nf=1 w=1u
+MP1C vbe1 ibias net1 VDD PMOS l=0.5u m=1 nf=2 w=8u
+MP2 net0 ibias VDD VDD PMOS l=8u m=8 nf=1 w=1u
+MP2C vbep ibias net0 VDD PMOS l=0.5u m=8 nf=2 w=8u
+Q1 VSS VSS vbe1 PNP m=4
+Q2 VSS VSS vbep PNP m=4
+.ends bjt_temp_sensor_frontend

@@ -1,0 +1,21 @@
+
+.subckt lewis_gray_comparator VDD VSS clk vinp vinn vrefn vrefp outp outn
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M1 net1 vinp VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+M2 net1 vrefn VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+M3 net0 vinn VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+M4 net0 vrefp VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+MB1 outp xl VDD VDD PMOS l=0.15u m=1 nf=1 w=1u
+MB2 outp xl VSS VSS NMOS l=0.15u m=1 nf=1 w=0.5u
+MB3 outn xr VDD VDD PMOS l=0.15u m=1 nf=1 w=1u
+MB4 outn xr VSS VSS NMOS l=0.15u m=1 nf=1 w=0.5u
+MN5 xl xr net2 VSS NMOS l=0.15u m=1 nf=1 w=2u
+MN6 xr xl net3 VSS NMOS l=0.15u m=1 nf=1 w=2u
+MP5 xl xr VDD VDD PMOS l=0.15u m=1 nf=1 w=2u
+MP6 xr xl VDD VDD PMOS l=0.15u m=1 nf=1 w=2u
+MR1 xl clk VDD VDD PMOS l=0.15u m=1 nf=1 w=1u
+MR2 xr clk VDD VDD PMOS l=0.15u m=1 nf=1 w=1u
+MS0 net2 clk net1 VSS NMOS l=0.15u m=1 nf=1 w=2u
+MS1 net3 clk net0 VSS NMOS l=0.15u m=1 nf=1 w=2u
+.ends lewis_gray_comparator

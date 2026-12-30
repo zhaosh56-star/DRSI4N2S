@@ -1,0 +1,18 @@
+
+.subckt track_and_hold VDD VSS vinp vinn clk ibias voutp voutn
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+CHn net0 VSS 500fF
+CHp net1 VSS 500fF
+M1n net0 clk vinn VSS NMOS l=0.15u m=1 nf=1 w=4u
+M1p vinp clk net1 VSS NMOS l=0.15u m=1 nf=1 w=4u
+M2n net0 clkb net0 VSS NMOS l=0.15u m=1 nf=1 w=2u
+M2p net1 clkb net1 VSS NMOS l=0.15u m=1 nf=1 w=2u
+M3n VSS net0 voutn voutn PMOS l=0.15u m=1 nf=2 w=10u
+M3p VSS net1 voutp voutp PMOS l=0.15u m=1 nf=2 w=10u
+M4n voutn ibias VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+M4p voutp ibias VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+MB ibias ibias VDD VDD PMOS l=0.5u m=1 nf=1 w=4u
+MN1 clkb clk VSS VSS NMOS l=0.15u m=1 nf=1 w=1u
+MP1 clkb clk VDD VDD PMOS l=0.15u m=1 nf=1 w=2u
+.ends track_and_hold

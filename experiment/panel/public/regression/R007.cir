@@ -1,0 +1,18 @@
+
+.subckt dut VDD VSS WL0 WL1 VEQ SAP BLT BLB SAN BLEQ
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+C1 net0 VSS 1p
+C2 net1 VSS 1p
+C3 BLT VSS 1p
+C4 BLB VSS 1p
+M1 BLT WL0 net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M2 BLT BLEQ VEQ VSS NMOS l=150n m=1 nf=1 w=1u
+M3 VEQ BLEQ BLB VSS NMOS l=150n m=1 nf=1 w=1u
+M4 BLT BLEQ BLB VSS NMOS l=150n m=1 nf=1 w=1u
+M5 BLB WL1 net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M6 BLT BLB SAP VDD PMOS l=150n m=1 nf=1 w=1u
+M7 BLB BLT SAP VDD PMOS l=150n m=1 nf=1 w=1u
+M8 BLT BLB SAN VSS NMOS l=150n m=1 nf=1 w=1u
+M9 BLB BLT SAN VSS NMOS l=150n m=1 nf=1 w=1u
+.ends dut

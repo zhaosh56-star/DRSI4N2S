@@ -1,0 +1,19 @@
+
+.subckt dut VDD VSS FB Reset Enable VBIAS Vin1 Vin2 Q Q_bar Latch
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+C1 net0 Vin1 1p
+C2 net4 Vin2 1p
+M1 Q net0 net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M10 net1 Enable net3 VSS NMOS l=150n m=1 nf=1 w=1u
+M11 net2 Latch net3 VSS NMOS l=150n m=1 nf=1 w=1u
+M12 net3 VBIAS VSS VSS NMOS l=150n m=1 nf=1 w=1u
+M2 Q_bar net4 net1 VSS NMOS l=150n m=1 nf=1 w=1u
+M3 Q Q VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M4 Q_bar Q_bar VDD VDD PMOS l=150n m=1 nf=1 w=1u
+M5 Q_bar Q net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M6 Q Q_bar net2 VSS NMOS l=150n m=1 nf=1 w=1u
+M7 Q FB net0 VSS NMOS l=150n m=1 nf=1 w=1u
+M8 Q FB Q_bar VSS NMOS l=150n m=1 nf=1 w=1u
+M9 Q_bar Reset net4 VSS NMOS l=150n m=1 nf=1 w=1u
+.ends dut

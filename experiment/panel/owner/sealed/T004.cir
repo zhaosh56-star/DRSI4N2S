@@ -1,0 +1,17 @@
+
+.subckt dut VDD VSS Iref Vinn Vinp Vout
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+ML1 net4 net0 VDD VDD PMOS l=0.2u m=1 nf=8 w=32u
+ML2 net3 net0 VDD VDD PMOS l=0.2u m=1 nf=8 w=32u
+MOA net2 net4 VDD VDD PMOS l=0.2u m=1 nf=16 w=64u
+MOP Vout net3 VDD VDD PMOS l=0.2u m=1 nf=16 w=64u
+R1 net4 net0 33k
+R2 net0 net3 33k
+MXI1 net4 Vinn net1 VSS NMOS l=0.5u m=1 nf=12 w=48u
+MXI2 net3 Vinp net1 VSS NMOS l=0.5u m=1 nf=12 w=48u
+MXNO Vout net2 VSS VSS NMOS l=0.5u m=1 nf=6 w=24u
+MXNX net2 net2 VSS VSS NMOS l=0.5u m=1 nf=6 w=24u
+MXREF Iref Iref VSS VSS NMOS l=1u m=1 nf=5 w=20u
+MXTAIL net1 Iref VSS VSS NMOS l=1u m=1 nf=5 w=20u
+.ends dut

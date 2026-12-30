@@ -1,0 +1,21 @@
+
+.subckt colpitts_vco VDD VSS vtune outp outn ibias
+.model NMOS nmos level=54
+C1a outp net3 1pF
+C1b outn net2 1pF
+C2a net3 VSS 2pF
+C2b net2 VSS 2pF
+CF1 outp VSS 320fF
+CF2 outn VSS 320fF
+L1 VDD net1 2nH
+L2 VDD net0 2nH
+M1 outp outn net3 VSS NMOS l=0.15u m=1 nf=24 w=120u
+M2 outn outp net2 VSS NMOS l=0.15u m=1 nf=24 w=120u
+M3 net3 ibias VSS VSS NMOS l=0.5u m=1 nf=12 w=30u
+M4 net2 ibias VSS VSS NMOS l=0.5u m=1 nf=12 w=30u
+MB ibias ibias VSS VSS NMOS l=0.5u m=1 nf=1 w=2.5u
+MV1 vtune outp vtune VSS NMOS l=0.5u m=1 nf=32 w=192u
+MV2 vtune outn vtune VSS NMOS l=0.5u m=1 nf=32 w=192u
+RL1 net1 outp 3.3Ω
+RL2 net0 outn 3.3Ω
+.ends colpitts_vco

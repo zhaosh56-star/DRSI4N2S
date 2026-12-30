@@ -1,0 +1,20 @@
+
+.subckt recycling_folded_cascode VDD VSS vinp vinn vb vbp vbn vout
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+M0 net3 vb VSS VSS NMOS l=0.5u m=1 nf=1 w=8u
+M10 net7 net0 VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+M1a net6 vinp net3 VSS NMOS l=0.5u m=1 nf=1 w=4u
+M1b net2 vinp net3 VSS NMOS l=0.5u m=1 nf=1 w=4u
+M2a net1 vinn net3 VSS NMOS l=0.5u m=1 nf=1 w=4u
+M2b net4 vinn net3 VSS NMOS l=0.5u m=1 nf=1 w=4u
+M3a net2 net2 VDD VDD PMOS l=0.5u m=1 nf=1 w=2u
+M3b net1 net2 VDD VDD PMOS l=0.5u m=1 nf=1 w=6u
+M4a net4 net4 VDD VDD PMOS l=0.5u m=1 nf=1 w=2u
+M4b net6 net4 VDD VDD PMOS l=0.5u m=1 nf=1 w=6u
+M5 net0 vbp net6 VDD PMOS l=0.5u m=1 nf=1 w=4u
+M6 vout vbp net1 VDD PMOS l=0.5u m=1 nf=1 w=4u
+M7 net0 vbn net5 VSS NMOS l=0.5u m=1 nf=1 w=4u
+M8 vout vbn net7 VSS NMOS l=0.5u m=1 nf=1 w=4u
+M9 net5 net0 VSS VSS NMOS l=0.5u m=1 nf=1 w=2u
+.ends recycling_folded_cascode

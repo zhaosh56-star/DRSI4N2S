@@ -1,0 +1,17 @@
+
+.subckt relaxation_oscillator VDD VSS vbp vbn vout
+.model NMOS nmos level=54
+.model PMOS pmos level=54
+C1 vc VSS 0.75pF
+M1 net0 vc VSS VSS NMOS l=0.5u m=1 nf=1 w=1u
+M2 net1 vc net0 VSS NMOS l=0.5u m=1 nf=1 w=1u
+M3 VDD net1 net0 VSS NMOS l=0.5u m=1 nf=1 w=1u
+M4 net2 vc VDD VDD PMOS l=0.5u m=1 nf=1 w=2u
+M5 net1 vc net2 VDD PMOS l=0.5u m=1 nf=1 w=2u
+M6 VSS net1 net2 VDD PMOS l=0.5u m=1 nf=1 w=1u
+M7 vout net1 VDD VDD PMOS l=0.15u m=1 nf=1 w=2u
+M8 vout net1 VSS VSS NMOS l=0.15u m=1 nf=1 w=1u
+MC vc vbp VDD VDD PMOS l=1u m=1 nf=1 w=2u
+MD net3 vbn VSS VSS NMOS l=1u m=1 nf=1 w=4u
+MS vc vout net3 VSS NMOS l=0.15u m=1 nf=1 w=2u
+.ends relaxation_oscillator
